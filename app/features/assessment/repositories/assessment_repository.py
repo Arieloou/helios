@@ -45,11 +45,6 @@ class AssessmentRepository:
         stmt = select(Assessment).where(Assessment.period == period)
         result = await self.db.execute(stmt)
         return result.scalars().first()
-
-    async def get_by_created_by(self, created_by: str) -> Optional[Assessment]:
-        stmt = select(Assessment).where(Assessment.created_by == created_by)
-        result = await self.db.execute(stmt)
-        return result.scalars().first()
     
     async def save(self, assessment: Assessment) -> Assessment:
         self.db.add(assessment)

@@ -1,10 +1,13 @@
 # features/auth/models/refresh_token.py
 
-from sqlalchemy import Column, String, DateTime, Boolean, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import String, DateTime, Boolean, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column
+
 import uuid
 
-from core import Base, TimestampMixin
+from datetime import datetime
+
+from core.base import Base, TimestampMixin
 
 class RefreshToken(TimestampMixin, Base):
     __tablename__ = "refresh_tokens"

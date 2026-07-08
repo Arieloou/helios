@@ -15,7 +15,12 @@ class Assessment(TimestampMixin, Base):
     description: Mapped[str] = mapped_column(Text, nullable=True)
     period: Mapped[str] = mapped_column(String(50), nullable=True)
     status: Mapped[str] = mapped_column(String(20), default=AssessmentStatus.ACTIVE.value)
-    created_by: Mapped[str] = mapped_column(String(255), nullable=False)
+    
+    created_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=False)
+    modified_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=False)
+    closed_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+    archived_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+
     closed_at: Mapped[DateTime] = mapped_column(DateTime, nullable=True)
     archived_at: Mapped[DateTime] = mapped_column(DateTime, nullable=True)
 

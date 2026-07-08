@@ -1,9 +1,12 @@
 # features/user/models/user.py
 
-from sqlalchemy import Column, String, DateTime, Boolean, ForeignKey
 import uuid
+from datetime import datetime
 
-from core import Base, TimestampMixin
+from sqlalchemy import String, DateTime, Boolean, Integer
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from core.base import Base, TimestampMixin
 
 class User(TimestampMixin, Base):
     __tablename__ = "users"
@@ -15,8 +18,4 @@ class User(TimestampMixin, Base):
     role: Mapped[str] = mapped_column(String(20), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     failed_attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    locked_until: Mapped[datetime] = mapped_column(DateTime, nullable=True)
-
-    # Model relationships
-    refresh_tokens: Mapped[List["RefreshToken"]] = relationship(back_populates="user", cascade="all, delete-orphan")
-    
+    locked_until: Mapped[datetime] = mapped_column(DateTime, nullable=True)    
