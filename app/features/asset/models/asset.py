@@ -2,7 +2,7 @@
 
 from sqlalchemy import CHAR
 from sqlalchemy import ForeignKey
-from sqlalchemy import String, Integer,Text
+from sqlalchemy import String, Integer, Text, Float
 from sqlalchemy.orm import Mapped, mapped_column
 import uuid
 
@@ -27,11 +27,11 @@ class Asset(TimestampMixin, Base):
     total_score: Mapped[int] = mapped_column(Integer, nullable=False) # Total score
 
     # Bussiness Continuity metrics
-    rto: Mapped[int] = mapped_column(Integer, nullable=False) # Recovery Time Objective
-    rpo: Mapped[int] = mapped_column(Integer, nullable=False) # Recovery Point Objective  
+    rto: Mapped[float] = mapped_column(Float, nullable=False) # Recovery Time Objective
+    rpo: Mapped[float] = mapped_column(Float, nullable=False) # Recovery Point Objective  
 
-    asset_type_id: Mapped[str] = mapped_column(String(36), ForeignKey("asset_types.id"),nullable=False)
-    assessment_id: Mapped[str] = mapped_column(String(36), ForeignKey("assessments.id"),nullable=False)
-    asset_owner_id: Mapped[str] = mapped_column(String(36), ForeignKey("asset_owners.id"),nullable=False)
+    asset_type_id: Mapped[int] = mapped_column(Integer, ForeignKey("asset_types.id"),nullable=False)
+    assessment_id: Mapped[int] = mapped_column(Integer, ForeignKey("assessments.id"),nullable=False)
+    asset_owner_id: Mapped[int] = mapped_column(Integer, ForeignKey("asset_owners.id"),nullable=False)
 
     __encrypted_fields__ = ["name", "location", "description"]
