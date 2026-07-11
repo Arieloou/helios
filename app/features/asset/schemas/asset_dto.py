@@ -31,3 +31,17 @@ class AssetUpdate(BaseModel):
     rpo: Optional[float] = None
     asset_type_id: Optional[int] = None
     asset_owner_id: Optional[int] = None
+
+
+# DTO for CSV bulk import response
+class RowError(BaseModel):
+    """Details about a single row that failed validation."""
+    row_number: int
+    error_message: str
+
+class BulkImportResult(BaseModel):
+    """Summary of a CSV bulk import operation."""
+    total_rows: int
+    created_count: int
+    error_count: int
+    errors: list[RowError] = []
